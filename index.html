@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olivia Oluwafirefunmi — A letter of love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       RESET & BASE
+       ============================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FDF8F5;
+      --cream-alt: #FAF4EE;
+      --text-dark: #2D1B13;
+      --text-muted: #7A6258;
+      --rose: #D4697B;
+      --rose-light: #F2D5DB;
+      --rose-pale: #FBEFF2;
+      --gold: #C9A87C;
+      --gold-light: #E8D9C4;
+      --border: #EADDDA;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================
+       REVEAL ANIMATIONS
+       ============================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============================
+       DECORATIVE ELEMENTS
+       ============================ */
+    .ambient-blob {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+    }
+
+    .ambient-blob--rose {
+      width: 500px;
+      height: 500px;
+      background: var(--rose-light);
+      top: -150px;
+      right: -100px;
+      animation: blob-drift 25s ease-in-out infinite alternate;
+    }
+
+    .ambient-blob--gold {
+      width: 400px;
+      height: 400px;
+      background: var(--gold-light);
+      bottom: -100px;
+      left: -80px;
+      animation: blob-drift 30s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes blob-drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.1); }
+    }
+
+    /* ============================
+       HERO
+       ============================ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px 60px;
+    }
+
+    .hero__ornament {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--rose);
+      opacity: 0.6;
+      margin-bottom: 32px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero__label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero__name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.1;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero__name .highlight {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .hero__sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero__scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.4;
+    }
+
+    .hero__scroll-hint .line {
+      width: 1px;
+      height: 32px;
+      background: var(--text-muted);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.3); }
+    }
+
+    /* ============================
+       SECTION SHARED
+       ============================ */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0;
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 120px 0; }
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    /* ============================
+       FOR MUM SECTION
+       ============================ */
+    .for-mum {
+      background: var(--cream-alt);
+    }
+
+    .for-mum .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .for-mum .container {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+    }
+
+    .for-mum__photo {
+      position: relative;
+    }
+
+    .for-mum__photo-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 120%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--rose-pale);
+    }
+
+    .for-mum__photo-frame .placeholder-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--rose);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    .for-mum__photo-frame .placeholder-icon svg {
+      opacity: 0.4;
+    }
+
+    .for-mum__content .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    }
+
+    .for-mum__letter {
+      margin-top: 24px;
+    }
+
+    .for-mum__letter p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .for-mum__letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .for-mum__signoff {
+      margin-top: 32px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-dark);
+    }
+
+    /* ============================
+       NAME MEANINGS
+       ============================ */
+    .names {
+      text-align: center;
+    }
+
+    .names .section-title {
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .names .section-body {
+      margin: 0 auto 48px;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .names-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .name-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .name-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 27, 19, 0.06);
+    }
+
+    .name-card--full {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--rose-pale);
+      border-color: var(--rose-light);
+    }
+
+    .name-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .name-card__origin {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .name-card__meaning {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .name-card--full .name-card__name {
+      font-size: 1.6rem;
+      color: var(--rose);
+    }
+
+    /* ============================
+       COUNTDOWN
+       ============================ */
+    .countdown {
+      background: var(--cream-alt);
+      text-align: center;
+    }
+
+    .countdown .section-title {
+      color: var(--text-dark);
+    }
+
+    .countdown .section-body {
+      margin: 0 auto 40px;
+    }
+
+    .countdown__grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .countdown__item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      min-width: 80px;
+    }
+
+    .countdown__number {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .countdown__label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .countdown__date-text {
+      margin-top: 32px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================
+       GALLERY
+       ============================ */
+    .gallery {
+      text-align: center;
+    }
+
+    .gallery .section-body {
+      margin: 0 auto 48px;
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .gallery__grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .gallery__item {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--rose-pale);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      opacity: 0.6;
+      position: relative;
+    }
+
+    .gallery__item svg {
+      opacity: 0.3;
+    }
+
+    .gallery__item:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* ============================
+       BLESSING
+       ============================ */
+    .blessing {
+      text-align: center;
+      padding: 100px 0 80px;
+    }
+
+    .blessing__ornament {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      color: var(--rose);
+      opacity: 0.5;
+      margin-bottom: 32px;
+    }
+
+    .blessing__text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.4;
+      max-width: 650px;
+      margin: 0 auto 16px;
+    }
+
+    .blessing__ref {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================
+       FOOTER
+       ============================ */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer__names {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .footer__names strong {
+      font-style: normal;
+      color: var(--text-dark);
+    }
+
+    .footer__date {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer__verse {
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* ============================
+       RESPONSIVE TOUCH-UPS
+       ============================ */
+    @media (max-width: 639px) {
+      .hero__name {
+        font-size: 2.2rem;
+      }
+      .countdown__grid {
+        gap: 12px;
+      }
+      .countdown__item {
+        min-width: 65px;
+        padding: 14px 16px;
+      }
+      .countdown__number {
+        font-size: 1.6rem;
+      }
+      .gallery__grid {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient blobs -->
+  <div class="ambient-blob ambient-blob--rose" aria-hidden="true"></div>
+  <div class="ambient-blob ambient-blob--gold" aria-hidden="true"></div>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero">
+    <div class="hero__ornament reveal">&#10086;</div>
+    <p class="hero__label reveal reveal-delay-1">For my wife and our daughter</p>
+    <h1 class="hero__name reveal reveal-delay-2">
+      Olivia <span class="highlight">Oluwafirefunmi</span><br />
+      Tijesunimi Baribefe Ifedayo
+    </h1>
+    <p class="hero__sub reveal reveal-delay-3">
+      A love letter to the two women who made my world complete.
+      This is the beginning of a new chapter.
+    </p>
+    <div class="hero__scroll-hint">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ======== FOR MUM ======== -->
+  <section class="for-mum">
+    <div class="container">
+      <div class="for-mum__photo reveal">
+        <div class="for-mum__photo-frame">
+          <div class="placeholder-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>Your photo here</span>
+          </div>
+        </div>
+      </div>
+      <div class="for-mum__content reveal reveal-delay-1">
+        <p class="section-label">For Mum</p>
+        <h2 class="section-title">To the woman carrying our world</h2>
+        <div class="for-mum__letter">
+          <p>
+            You are growing a life. Our daughter. A whole person with her own name,
+            her own story, her own future. And you do it with a strength I did not
+            know existed until I watched you live it.
+          </p>
+          <p>
+            Every kick she gives is a reminder of you. Every flutter, every
+            sleepless night, every moment you sit with your hand on your belly
+            talking to her in the quiet hours. You are already the most incredible
+            mother she could ever have.
+          </p>
+          <p>
+            I built this as a small corner of the internet where the world can
+            know who she is and who you are to us. Thank you for choosing me to
+            walk this road with you.
+          </p>
+        </div>
+        <p class="for-mum__signoff">With all my love, always &ndash; Femi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== NAME MEANINGS ======== -->
+  <section class="names">
+    <div class="container">
+      <p class="section-label reveal">The Name</p>
+      <h2 class="section-title reveal reveal-delay-1">Every syllable carries a prayer</h2>
+      <p class="section-body reveal reveal-delay-2">
+        We did not choose her name lightly. Each word is a seed we planted &ndash;
+        a blessing, a hope, a declaration over her life.
+      </p>
+
+      <div class="names-grid">
+        <div class="name-card reveal">
+          <div class="name-card__name">Olivia</div>
+          <div class="name-card__origin">Latin</div>
+          <div class="name-card__meaning">Olive tree. Peace, dignity, and fruitfulness. A name that roots her in calm strength.</div>
+        </div>
+
+        <div class="name-card reveal reveal-delay-1">
+          <div class="name-card__name">Oluwafirefunmi</div>
+          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__meaning">God has given me joy. A testimony before her first breath - she is our joy.</div>
+        </div>
+
+        <div class="name-card reveal reveal-delay-2">
+          <div class="name-card__name">Tijesunimi</div>
+          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__meaning">We have reason to thank God. Every day with her will be a reason for gratitude.</div>
+        </div>
+
+        <div class="name-card reveal reveal-delay-3">
+          <div class="name-card__name">Baribefe</div>
+          <div class="name-card__origin">Family name</div>
+          <div class="name-card__meaning">The house she carries with her. Heritage, lineage, belonging.</div>
+        </div>
+
+        <div class="name-card reveal reveal-delay-4">
+          <div class="name-card__name">Ifedayo</div>
+          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__meaning">Love has turned to joy. The perfect conclusion - our love, made manifest in her.</div>
+        </div>
+
+        <div class="name-card name-card--full reveal reveal-delay-1">
+          <div class="name-card__name">Olivia Oluwafirefunmi Tijesunimi Baribefe Ifedayo</div>
+          <div class="name-card__meaning">
+            Peace. God-given joy. Reason to give thanks. Heritage. Love turned to joy.
+            <br />
+            <em style="font-size: 0.95rem; color: var(--text-muted);">A life declared before it began.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== COUNTDOWN ======== -->
+  <section class="countdown">
+    <div class="container">
+      <p class="section-label reveal">Counting Down</p>
+      <h2 class="section-title reveal reveal-delay-1">Until we hold you</h2>
+      <p class="section-body reveal reveal-delay-2">
+        Every passing day is one step closer to the moment we finally meet you.
+      </p>
+
+      <div class="countdown__grid reveal reveal-delay-3" id="countdown">
+        <div class="countdown__item">
+          <div class="countdown__number" id="countdown-days">--</div>
+          <div class="countdown__label">Days</div>
+        </div>
+        <div class="countdown__item">
+          <div class="countdown__number" id="countdown-hours">--</div>
+          <div class="countdown__label">Hours</div>
+        </div>
+        <div class="countdown__item">
+          <div class="countdown__number" id="countdown-minutes">--</div>
+          <div class="countdown__label">Minutes</div>
+        </div>
+        <div class="countdown__item">
+          <div class="countdown__number" id="countdown-seconds">--</div>
+          <div class="countdown__label">Seconds</div>
+        </div>
+      </div>
+
+      <p class="countdown__date-text reveal reveal-delay-4">Set your due date below to start counting.</p>
+    </div>
+  </section>
+
+  <!-- ======== GALLERY ======== -->
+  <section class="gallery">
+    <div class="container">
+      <p class="section-label reveal">Gallery</p>
+      <h2 class="section-title reveal reveal-delay-1">Moments we are collecting</h2>
+      <p class="section-body reveal reveal-delay-2">
+        The journey so far, and the memories we will keep making.
+      </p>
+
+      <div class="gallery__grid">
+        <div class="gallery__item reveal">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <div class="gallery__item reveal reveal-delay-1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <div class="gallery__item reveal reveal-delay-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <div class="gallery__item reveal reveal-delay-3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== BLESSING ======== -->
+  <section class="blessing">
+    <div class="container">
+      <div class="blessing__ornament reveal">&#10086;</div>
+      <p class="blessing__text reveal reveal-delay-1">
+        Before I formed you in the womb I knew you,
+        before you were born I set you apart.
+      </p>
+      <p class="blessing__ref reveal reveal-delay-2">Jeremiah 1:5</p>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <p class="footer__names reveal">
+      Made with love by <strong>Femi &amp; Lilian</strong>
+    </p>
+    <p class="footer__date reveal reveal-delay-1" id="footer-date"></p>
+    <p class="footer__verse reveal reveal-delay-2">
+      Every good and perfect gift is from above.
+    </p>
+  </footer>
+
+  <script>
+    // =============================================
+    // SCROLL REVEAL
+    // =============================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // =============================================
+    // COUNTDOWN — SET YOUR DUE DATE HERE
+    // =============================================
+    // Change this date to mum's due date:
+    const DUE_DATE = new Date('2026-10-15T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = DUE_DATE - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown-days').textContent = '00';
+        document.getElementById('countdown-hours').textContent = '00';
+        document.getElementById('countdown-minutes').textContent = '00';
+        document.getElementById('countdown-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =============================================
+    // FOOTER DATE
+    // =============================================
+    document.getElementById('footer-date').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
