@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olivia Oluwafirefunmi — A letter of love</title>
+  <title>Oluwafirefunmi Olivia Baribefe Tijesunimi Ifedayo — A letter of love</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -269,22 +269,13 @@
       background: var(--rose-pale);
     }
 
-    .for-mum__photo-frame .placeholder-icon {
+    .for-mum__photo-frame img {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: var(--rose);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.1rem;
-    }
-
-    .for-mum__photo-frame .placeholder-icon svg {
-      opacity: 0.4;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
     }
 
     .for-mum__content .section-title {
@@ -393,60 +384,71 @@
       color: var(--rose);
     }
 
-    /* ============================
-       COUNTDOWN
-       ============================ */
-    .countdown {
-      background: var(--cream-alt);
-      text-align: center;
+    .family-names {
+      max-width: 800px;
+      margin: 56px auto 0;
+      padding: 0;
     }
 
-    .countdown .section-title {
-      color: var(--text-dark);
+    .family-names__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-block-end: 28px;
     }
 
-    .countdown .section-body {
-      margin: 0 auto 40px;
-    }
-
-    .countdown__grid {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .countdown__item {
+    .family-names__group {
+      display: grid;
+      gap: 8px;
+      padding: 20px 24px;
+      text-align: start;
       background: white;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px 24px;
-      min-width: 80px;
     }
 
-    .countdown__number {
-      font-family: var(--font-serif);
-      font-size: 2.2rem;
+    .family-names__group + .family-names__group {
+      margin-block-start: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .family-names__group {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        align-items: baseline;
+        gap: 24px;
+      }
+    }
+
+    .family-names__giver {
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--rose);
-      line-height: 1;
     }
 
-    .countdown__label {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
+    .family-names__list {
+      padding-inline-start: 1.65rem;
+      list-style: decimal;
+    }
+
+    .family-names__list li + li {
+      margin-block-start: 12px;
+    }
+
+    .family-names__list li::marker {
       color: var(--text-muted);
-      margin-top: 6px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .countdown__date-text {
-      margin-top: 32px;
+    .family-names__name {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .family-names__meaning {
+      display: block;
       color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     /* ============================
@@ -460,45 +462,95 @@
       margin: 0 auto 48px;
     }
 
-    .gallery__grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      max-width: 800px;
+    .gallery__slideshow {
+      max-width: 44rem;
       margin: 0 auto;
-    }
-
-    @media (min-width: 640px) {
-      .gallery__grid {
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 16px;
-      }
-    }
-
-    .gallery__item {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--rose-pale);
+      padding: clamp(8px, 2vw, 16px);
+      background: var(--cream);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(45, 27, 19, 0.06);
+    }
+
+    .gallery__controls:not([hidden]), .gallery__navigation {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gallery__controls {
+      justify-content: space-between;
+      margin-block-end: 8px;
+    }
+
+    .gallery__button {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      color: var(--rose);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.85rem;
-      opacity: 0.6;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px 10px;
+      border: 1px solid var(--text-muted);
+      border-radius: 24px;
+      background: var(--cream);
+      color: var(--text-dark);
+      font: 600 0.875rem/1.3 var(--font-sans);
+      cursor: pointer;
+    }
+
+    .gallery__button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .gallery__playback {
+      background: var(--rose-light);
+    }
+
+    .gallery__playback:not([data-playing]) .gallery__pause-icon,
+    .gallery__playback[data-playing] .gallery__play-icon {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .gallery__button:hover { background: var(--rose-pale); }
+    }
+
+    .gallery__position {
+      min-width: 3.25rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gallery__stage {
       position: relative;
+      height: clamp(17rem, 118vw, 34rem);
+      height: clamp(17rem, min(118vw, 64svh), 34rem);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--cream-alt), var(--rose-pale));
+      touch-action: pan-y pinch-zoom;
     }
 
-    .gallery__item svg {
-      opacity: 0.3;
+    .gallery__stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .gallery__item:first-child {
-      grid-column: 1 / -1;
-      aspect-ratio: 16 / 9;
+    .gallery__status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     /* ============================
@@ -579,19 +631,6 @@
       .hero__name {
         font-size: 2.2rem;
       }
-      .countdown__grid {
-        gap: 12px;
-      }
-      .countdown__item {
-        min-width: 65px;
-        padding: 14px 16px;
-      }
-      .countdown__number {
-        font-size: 1.6rem;
-      }
-      .gallery__grid {
-        gap: 8px;
-      }
     }
   </style>
 </head>
@@ -606,8 +645,8 @@
     <div class="hero__ornament reveal">&#10086;</div>
     <p class="hero__label reveal reveal-delay-1">For my wife and our daughter</p>
     <h1 class="hero__name reveal reveal-delay-2">
-      Olivia <span class="highlight">Oluwafirefunmi</span><br />
-      Tijesunimi Baribefe Ifedayo
+      <span class="highlight">Oluwafirefunmi</span> Olivia<br />
+      Baribefe Tijesunimi Ifedayo
     </h1>
     <p class="hero__sub reveal reveal-delay-3">
       A love letter to the two women who made my world complete.
@@ -624,12 +663,8 @@
     <div class="container">
       <div class="for-mum__photo reveal">
         <div class="for-mum__photo-frame">
-          <div class="placeholder-icon">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
-            <span>Your photo here</span>
-          </div>
+          <img src="assets/for-mum.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+            alt="A pregnant woman standing with both hands cradling her belly." />
         </div>
       </div>
       <div class="for-mum__content reveal reveal-delay-1">
@@ -670,117 +705,173 @@
 
       <div class="names-grid">
         <div class="name-card reveal">
+          <div class="name-card__name">Oluwafirefunmi</div>
+          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__meaning">God has given me His goodness. A testimony before her first breath from Psalm 23:6.</div>
+        </div>
+
+        <div class="name-card reveal reveal-delay-1">
           <div class="name-card__name">Olivia</div>
           <div class="name-card__origin">Latin</div>
           <div class="name-card__meaning">Olive tree. Peace, dignity, and fruitfulness. A name that roots her in calm strength.</div>
         </div>
 
-        <div class="name-card reveal reveal-delay-1">
-          <div class="name-card__name">Oluwafirefunmi</div>
-          <div class="name-card__origin">Yoruba</div>
-          <div class="name-card__meaning">God has given me joy. A testimony before her first breath - she is our joy.</div>
-        </div>
-
         <div class="name-card reveal reveal-delay-2">
-          <div class="name-card__name">Tijesunimi</div>
-          <div class="name-card__origin">Yoruba</div>
-          <div class="name-card__meaning">We have reason to thank God. Every day with her will be a reason for gratitude.</div>
+          <div class="name-card__name">Baribefe</div>
+          <div class="name-card__origin">Ogoni</div>
+          <div class="name-card__meaning">God has given us victory. For we are more than a conqueror through Christ...</div>
         </div>
 
         <div class="name-card reveal reveal-delay-3">
-          <div class="name-card__name">Baribefe</div>
-          <div class="name-card__origin">Family name</div>
-          <div class="name-card__meaning">The house she carries with her. Heritage, lineage, belonging.</div>
+          <div class="name-card__name">Tijesunimi</div>
+          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__meaning">I am Christ's, grounding her in the identity of our Lord, Jesus Christ.</div>
         </div>
 
         <div class="name-card reveal reveal-delay-4">
           <div class="name-card__name">Ifedayo</div>
-          <div class="name-card__origin">Yoruba</div>
+          <div class="name-card__origin">Family name</div>
           <div class="name-card__meaning">Love has turned to joy. The perfect conclusion - our love, made manifest in her.</div>
         </div>
 
         <div class="name-card name-card--full reveal reveal-delay-1">
-          <div class="name-card__name">Olivia Oluwafirefunmi Tijesunimi Baribefe Ifedayo</div>
+          <div class="name-card__name">Oluwafirefunmi Olivia Baribefe Tijesunimi Ifedayo</div>
           <div class="name-card__meaning">
-            Peace. God-given joy. Reason to give thanks. Heritage. Love turned to joy.
+            God has given me His goodness. The olive tree: peace, dignity, and fruitfulness. God has given us victory through Christ. I am Christ's. Love has turned to joy.
             <br />
             <em style="font-size: 0.95rem; color: var(--text-muted);">A life declared before it began.</em>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ======== COUNTDOWN ======== -->
-  <section class="countdown">
-    <div class="container">
-      <p class="section-label reveal">Counting Down</p>
-      <h2 class="section-title reveal reveal-delay-1">Until we hold you</h2>
-      <p class="section-body reveal reveal-delay-2">
-        Every passing day is one step closer to the moment we finally meet you.
-      </p>
+      <section class="family-names" aria-labelledby="family-names-title">
+        <h3 class="family-names__title" id="family-names-title">Other names given by family</h3>
 
-      <div class="countdown__grid reveal reveal-delay-3" id="countdown">
-        <div class="countdown__item">
-          <div class="countdown__number" id="countdown-days">--</div>
-          <div class="countdown__label">Days</div>
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-parents">Daddy and Mummy</h4>
+          <ol class="family-names__list" start="1" aria-labelledby="family-names-parents">
+            <li>
+              <span class="family-names__name">Arike</span>
+              <span class="family-names__meaning">The one we beheld to care for</span>
+            </li>
+          </ol>
         </div>
-        <div class="countdown__item">
-          <div class="countdown__number" id="countdown-hours">--</div>
-          <div class="countdown__label">Hours</div>
-        </div>
-        <div class="countdown__item">
-          <div class="countdown__number" id="countdown-minutes">--</div>
-          <div class="countdown__label">Minutes</div>
-        </div>
-        <div class="countdown__item">
-          <div class="countdown__number" id="countdown-seconds">--</div>
-          <div class="countdown__label">Seconds</div>
-        </div>
-      </div>
 
-      <p class="countdown__date-text reveal reveal-delay-4">Set your due date below to start counting.</p>
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-grandma-mbagha">Grandma Mbagha</h4>
+          <ol class="family-names__list" start="2" aria-labelledby="family-names-grandma-mbagha">
+            <li>
+              <span class="family-names__name">Bariboloka</span>
+              <span class="family-names__meaning">God is worthy of praise</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-grandpa-mbagha">Grandpa Mbagha</h4>
+          <ol class="family-names__list" start="3" aria-labelledby="family-names-grandpa-mbagha">
+            <li>
+              <span class="family-names__name">Barizomdu</span>
+              <span class="family-names__meaning">God is on my side</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-grandma-fakayejo">Grandma Fakayejo</h4>
+          <ol class="family-names__list" start="4" aria-labelledby="family-names-grandma-fakayejo">
+            <li>
+              <span class="family-names__name">Boluwatife</span>
+              <span class="family-names__meaning">As God wills</span>
+            </li>
+            <li>
+              <span class="family-names__name">Oluwadarasimi</span>
+              <span class="family-names__meaning">God is good to me</span>
+            </li>
+            <li><span class="family-names__name">Precious</span></li>
+            <li>
+              <span class="family-names__name">Odunayo</span>
+              <span class="family-names__meaning">Joyous celebration</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-grandpa-fakayejo">Grandpa Fakayejo</h4>
+          <ol class="family-names__list" start="8" aria-labelledby="family-names-grandpa-fakayejo">
+            <li>
+              <span class="family-names__name">Oluwapemisire</span>
+              <span class="family-names__meaning">God has called me into goodness</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-grandma-adeyinka">Grandma Adeyinka</h4>
+          <ol class="family-names__list" start="9" aria-labelledby="family-names-grandma-adeyinka">
+            <li>
+              <span class="family-names__name">Jesutofunmisin</span>
+              <span class="family-names__meaning">Jesus is enough for me to worship</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="family-names__group">
+          <h4 class="family-names__giver" id="family-names-auntie-bae">Auntie Bae</h4>
+          <ol class="family-names__list" start="10" aria-labelledby="family-names-auntie-bae">
+            <li>
+              <span class="family-names__name">Elianah</span>
+              <span class="family-names__meaning">God has answered</span>
+            </li>
+          </ol>
+        </div>
+      </section>
     </div>
   </section>
 
   <!-- ======== GALLERY ======== -->
-  <section class="gallery">
+  <section class="gallery" id="gallery" aria-labelledby="gallery-label" aria-roledescription="carousel">
     <div class="container">
-      <p class="section-label reveal">Gallery</p>
+      <p class="section-label reveal" id="gallery-label">Gallery</p>
       <h2 class="section-title reveal reveal-delay-1">Moments we are collecting</h2>
       <p class="section-body reveal reveal-delay-2">
         The journey so far, and the memories we will keep making.
       </p>
 
-      <div class="gallery__grid">
-        <div class="gallery__item reveal">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
+      <div class="gallery__slideshow">
+        <div class="gallery__controls" hidden>
+          <button class="gallery__button gallery__playback" type="button" aria-label="Play slideshow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="gallery__play-icon" d="M6 3.5 12 8l-6 4.5Z" />
+              <path class="gallery__pause-icon" d="M6 4v8m4-8v8" />
+            </svg>
+            <span>Play</span>
+          </button>
+          <div class="gallery__navigation">
+            <button class="gallery__button gallery__previous" type="button" aria-label="Previous photo">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m10 3.5-4.5 4.5 4.5 4.5" />
+              </svg>
+            </button>
+            <span class="gallery__position" aria-hidden="true">1 / 19</span>
+            <button class="gallery__button gallery__next" type="button" aria-label="Next photo">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 3.5 4.5 4.5L6 12.5" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="gallery__item reveal reveal-delay-1">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
+        <div class="gallery__stage" role="group" aria-roledescription="slide" aria-label="Photo 1 of 19">
+          <picture>
+            <source type="image/webp" srcset="assets/gallery/gallery-01.webp" />
+            <img src="assets/gallery/gallery-01.jpg" width="1205" height="1600" loading="lazy" decoding="async"
+              draggable="false" alt="Family photo" />
+          </picture>
         </div>
-        <div class="gallery__item reveal reveal-delay-2">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
-        </div>
-        <div class="gallery__item reveal reveal-delay-3">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
-          </svg>
-        </div>
+        <div class="gallery__status" role="status" aria-atomic="true"></div>
       </div>
     </div>
   </section>
@@ -826,41 +917,134 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     // =============================================
-    // COUNTDOWN — SET YOUR DUE DATE HERE
-    // =============================================
-    // Change this date to mum's due date:
-    const DUE_DATE = new Date('2026-10-15T00:00:00');
-
-    function updateCountdown() {
-      const now = new Date();
-      const diff = DUE_DATE - now;
-
-      if (diff <= 0) {
-        document.getElementById('countdown-days').textContent = '00';
-        document.getElementById('countdown-hours').textContent = '00';
-        document.getElementById('countdown-minutes').textContent = '00';
-        document.getElementById('countdown-seconds').textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('countdown-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // =============================================
     // FOOTER DATE
     // =============================================
     document.getElementById('footer-date').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (() => {
+      const photos = [
+        ['gallery-01', 1205], ['gallery-02', 1200], ['gallery-03', 1200], ['gallery-04', 1200],
+        ['gallery-05', 1205], ['gallery-06', 1280], ['gallery-07', 1280], ['gallery-08', 1280],
+        ['gallery-09', 1280], ['gallery-10', 1280], ['gallery-11', 1280], ['gallery-12', 1280],
+        ['gallery-13', 1280], ['gallery-14', 1280], ['gallery-15', 1280], ['gallery-16', 1200],
+        ['gallery-17', 1205], ['gallery-18', 1205], ['gallery-19', 1200]
+      ];
+      const slideshow = document.querySelector('.gallery__slideshow');
+      const controls = slideshow.querySelector('.gallery__controls');
+      const stage = slideshow.querySelector('.gallery__stage');
+      const position = slideshow.querySelector('.gallery__position');
+      const status = slideshow.querySelector('.gallery__status');
+      const playback = slideshow.querySelector('.gallery__playback');
+      const playbackText = playback.querySelector('span');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const wrap = (index) => (index + photos.length) % photos.length;
+
+      let index = 0;
+      let currentPicture = stage.querySelector('picture');
+      let nextPicture;
+      let timer;
+      let playing = false;
+      let inView = false;
+      let swipe;
+
+      function makePicture(photoIndex) {
+        const [id, width] = photos[photoIndex];
+        const path = `assets/gallery/${id}`;
+        const picture = document.createElement('picture');
+        const source = document.createElement('source');
+        const image = new Image(width, 1600);
+        source.type = 'image/webp';
+        source.srcset = `${path}.webp`;
+        image.alt = 'Family photo';
+        image.decoding = 'async';
+        image.draggable = false;
+        picture.append(source, image);
+        image.src = `${path}.jpg`;
+        return picture;
+      }
+
+      function prepareNext() {
+        if (!inView || nextPicture) return;
+        nextPicture = makePicture(wrap(index + 1));
+        nextPicture.hidden = true;
+        stage.append(nextPicture);
+      }
+
+      function updateTimer() {
+        window.clearTimeout(timer);
+        if (playing && !document.hidden) {
+          timer = window.setTimeout(() => move(1), 6000);
+        }
+      }
+
+      function setPlaying(value) {
+        playing = value;
+        const action = playing ? 'Pause' : 'Play';
+        playback.toggleAttribute('data-playing', playing);
+        playback.setAttribute('aria-label', `${action} slideshow`);
+        playbackText.textContent = action;
+        updateTimer();
+      }
+
+      function move(step, manual = false) {
+        if (manual) setPlaying(false);
+        index = wrap(index + step);
+        const picture = step === 1 && nextPicture ? nextPicture : makePicture(index);
+        if (nextPicture && nextPicture !== picture) nextPicture.remove();
+        currentPicture.replaceWith(picture);
+        picture.hidden = false;
+        currentPicture = picture;
+        nextPicture = undefined;
+        const label = `Photo ${index + 1} of ${photos.length}`;
+        stage.setAttribute('aria-label', label);
+        position.textContent = `${index + 1} / ${photos.length}`;
+        if (manual) status.textContent = label;
+        prepareNext();
+        updateTimer();
+      }
+
+      playback.addEventListener('click', () => {
+        if (!playing) status.textContent = '';
+        setPlaying(!playing);
+      });
+      slideshow.querySelector('.gallery__previous').addEventListener('click', () => move(-1, true));
+      slideshow.querySelector('.gallery__next').addEventListener('click', () => move(1, true));
+      slideshow.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1, true);
+      });
+
+      slideshow.addEventListener('focusin', (event) => {
+        if (event.target.matches(':focus-visible')) setPlaying(false);
+      });
+
+      stage.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch') return;
+        swipe = event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined;
+      });
+      stage.addEventListener('pointercancel', () => { swipe = undefined; });
+      stage.addEventListener('pointerup', (event) => {
+        if (!swipe || event.pointerId !== swipe.id) return;
+        const dx = event.clientX - swipe.x;
+        const dy = event.clientY - swipe.y;
+        swipe = undefined;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1, true);
+      });
+
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) setPlaying(false);
+      });
+      document.addEventListener('visibilitychange', updateTimer);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        prepareNext();
+      }, { threshold: 0.25 }).observe(stage);
+      controls.hidden = false;
+    })();
   </script>
 
 </body>
